@@ -24,9 +24,9 @@ ctx ▰▰▱▱▱ 38% 76k/200k  │  5h ▰▰▰▱▱ 55% ↻ 2h10  │  wee
 
 | Used | Color |
 | --- | --- |
-| below 50% | green |
-| 50% to 75% | yellow |
-| above 75% | red |
+| up to 65% | green |
+| 65% to 85% | yellow |
+| above 85% | red |
 
 A toast also warns once per window when the 5-hour or the weekly limit passes 90%.
 
@@ -79,7 +79,7 @@ MIT, see [LICENSE](LICENSE).
 
 ## Português
 
-Mod do Claude Code (só no CLI, não no desktop) que desenha acima do prompt uma barra de uso em duas linhas: modelo/esforço e subagentes em execução na primeira; contexto, limite de 5h, limite semanal, custo e tokens (entrada, saída e cache) na segunda. Contexto e limites mudam de cor: verde abaixo de 50%, amarelo de 50% a 75% e vermelho acima. Os dados da barra ficam sempre em inglês e no formato americano (`week`, `$1.50`, `12.4k`); só as mensagens (o aviso de espera e o aviso dos 90%) seguem o idioma configurado no Claude Code, em português quando `language` é português.
+Mod do Claude Code (só no CLI, não no desktop) que desenha acima do prompt uma barra de uso em duas linhas: modelo/esforço e subagentes em execução na primeira; contexto, limite de 5h, limite semanal, custo e tokens (entrada, saída e cache) na segunda. Contexto e limites mudam de cor, seguindo as barras do app desktop: verde até 65%, amarelo de 65% a 85% e vermelho acima de 85%. Os dados da barra ficam sempre em inglês e no formato americano (`week`, `$1.50`, `12.4k`); só as mensagens (o aviso de espera e o aviso dos 90%) seguem o idioma configurado no Claude Code, em português quando `language` é português.
 
 ### Instalação
 
