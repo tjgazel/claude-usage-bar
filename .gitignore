@@ -1,3 +1,11 @@
 .claude-plugin/types/
 node_modules/
-.claude/settings.local.json
+
+# Development files for this repo only (agent rules, OpenSpec workflow):
+# the plugin runs on hooks/ + .claude-plugin/ alone, and everything committed
+# here would otherwise be copied to clients' machines on install.
+.agents/
+.claude/
+AGENTS.md
+opencode.json
+openspec/
