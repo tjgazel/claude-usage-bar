@@ -55,7 +55,7 @@ To remove it: `claude plugin uninstall usage-bar`.
 - The bar is drawn in the band above the prompt, because that is the only place a mod can use colors. The status line under the prompt is plain text and always carries the mod's name, so it is not used.
 - The bar is for the terminal (CLI) only: the desktop app, the VS Code extension and the mobile surfaces draw nothing, and the 90% toast is not raised there either. You can collapse it with `ctrl+x ctrl+a`, and it steps aside while a survey is shown.
 - The 5-hour and weekly limits only exist on a subscription. Without one, or before the first response of a session, they show `–`, with a dim *waiting for the first response* hint at the end of the line.
-- The colors and the 50% / 75% thresholds are in `hooks/register.tsx` (`tone`).
+- The colors and the 65% / 85% thresholds are in `hooks/register.tsx` (`tone`); they follow the usage bars of the Claude desktop app (green up to 65%, yellow up to 85%, red above).
 
 ## Language
 

@@ -30,11 +30,13 @@ test('formats the cost in US dollars', () => {
   expect(fmtUsd(1.234)).toBe('$1.23')
 })
 
-test('color bands: green below 50, yellow 50-75, red above 75', () => {
-  expect(tone(49.9)).toBe('success')
-  expect(tone(50)).toBe('warning')
-  expect(tone(75)).toBe('warning')
-  expect(tone(75.1)).toBe('error')
+test('color bands: green up to 65, yellow 65-85, red above 85 (like the Claude desktop bars)', () => {
+  expect(tone(14)).toBe('success')
+  expect(tone(65)).toBe('success')
+  expect(tone(65.1)).toBe('warning')
+  expect(tone(80)).toBe('warning')
+  expect(tone(85)).toBe('warning')
+  expect(tone(85.1)).toBe('error')
 })
 
 test('the bar fills up with the percentage, and is never mistaken for a letter', () => {
@@ -78,8 +80,8 @@ test('first line before any reading', () => {
 const measure = {
   context: { tokens: 76000, window: 200000, percent: 38 },
   rateLimits: [
-    { kind: 'five_hour', percentUsed: 55, resetsAt: '2026-10-18T14:10:00Z' },
-    { kind: 'seven_day', percentUsed: 80, resetsAt: '2026-10-21T12:00:00Z' },
+    { kind: 'five_hour', percentUsed: 70, resetsAt: '2026-10-18T14:10:00Z' },
+    { kind: 'seven_day', percentUsed: 90, resetsAt: '2026-10-21T12:00:00Z' },
   ],
   usd: 1.5,
 }
@@ -87,8 +89,8 @@ const busy = { input: 45000, cacheRead: 1200000, output: 12400 }
 
 const expected = [
   { label: 'ctx', color: 'success', text: 'ctx ▰▰▱▱▱ 38% 76k/200k' },
-  { label: '5h', color: 'warning', text: '5h ▰▰▰▱▱ 55% ↻ 2h10' },
-  { label: 'week', color: 'error', text: 'week ▰▰▰▰▱ 80% ↻ 3d' },
+  { label: '5h', color: 'warning', text: '5h ▰▰▰▰▱ 70% ↻ 2h10' },
+  { label: 'week', color: 'error', text: 'week ▰▰▰▰▰ 90% ↻ 3d' },
   { label: 'usd', text: '$1.50' },
   { label: 'tok', text: '↑45k (cache 1.2M) ↓12.4k' },
 ]

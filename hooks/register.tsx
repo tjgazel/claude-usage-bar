@@ -31,9 +31,10 @@ export const fmtUsd = (usd: number) => `$${usd.toFixed(2)}`
 
 export type Tone = 'success' | 'warning' | 'error'
 
-// green below 50%, yellow from 50% to 75%, red above (the theme's own colors)
+// green up to 65%, yellow from there to 85%, red above (the theme's own colors;
+// thresholds match the Claude desktop usage bars: green at 14%, yellow at 80%, red > 85%)
 export const tone = (percent: number): Tone =>
-  percent < 50 ? 'success' : percent <= 75 ? 'warning' : 'error'
+  percent <= 65 ? 'success' : percent <= 85 ? 'warning' : 'error'
 
 // a 5-block bar, used by the context and by both limits
 export const bar = (percent: number) => {
